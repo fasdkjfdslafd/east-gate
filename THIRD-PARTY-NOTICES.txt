@@ -1,0 +1,7 @@
+East Gate uses the Open Agentic Web browser runtime provided by Cognizant AI Lab.
+Source: https://github.com/cognizant-ai-labs/agentic-web/tree/main/skills/agentify-website
+The runtime directory is an unmodified copy from the downloaded repository.
+See runtime/README.md for upstream changes to nsDeploy and runtime/LICENSE.txt
+for its Apache 2.0 license. The manifest layout and bridge were adapted or
+generated from that repository's templates and build tool under Apache 2.0.
+See LICENSE-agentic-web.txt. The East Gate UI, data and policies are separate.

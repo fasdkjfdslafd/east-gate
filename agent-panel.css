@@ -1,0 +1,65 @@
+#agent-panel {
+  --eg-ink: #133f38;
+  --eg-rule: #b6c7bd;
+  --eg-coral: #bd4c35;
+  color: var(--eg-ink);
+  background: #f6f2e9;
+  border: 1px solid #d6ddd4;
+  border-radius: 16px;
+  padding: clamp(18px, 3.2vw, 34px);
+  margin: 26px auto 0;
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+  text-align: left;
+  line-height: 1.55;
+}
+#agent-panel:empty { display: none; }
+#agent-panel *, #agent-panel { box-sizing: border-box; }
+#agent-panel > *, #agent-panel label, #agent-panel input { min-width: 0; }
+#agent-panel .eg-panel-intro, #agent-panel .eg-panel-privacy {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+#agent-panel h2 { font: inherit; font-size: clamp(21px, 3vw, 27px); line-height: 1.18; font-weight: 720; margin: 0; letter-spacing: -.025em; }
+#agent-panel .eg-panel-tag { font-size: 12px; font-weight: 700; color: #983d2c; border-left: 3px solid var(--eg-coral); padding-left: 9px; }
+#agent-panel p { margin: 0; overflow-wrap: anywhere; }
+#agent-panel .eg-panel-copy { margin: 10px 0 18px; max-width: 76ch; font-size: 15px; }
+#agent-panel .eg-panel-config, #agent-panel .eg-send-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px;
+}
+#agent-panel .eg-panel-config:has(details[open]) { grid-template-columns: minmax(0, 1fr); }
+#agent-panel label, #agent-panel summary { display: block; color: var(--eg-ink); font: inherit; font-weight: 650; font-size: 14px; letter-spacing: normal; text-transform: none; }
+#agent-panel details { margin: 0; padding: 0; border: 0; background: none; }
+#agent-panel summary { display: list-item; cursor: pointer; min-height: 44px; padding: 12px 0 8px 4px; }
+#agent-panel details > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+#agent-panel details p { grid-column: 1 / -1; }
+#agent-panel input {
+  display: block; width: 100%; min-height: 46px; padding: 10px 13px; background: #fffefa;
+  color: var(--eg-ink); border: 1px solid var(--eg-rule); border-radius: 8px;
+  font: inherit; font-size: 16px; font-weight: 400; line-height: 1.4; margin: 5px 0 0;
+}
+#agent-panel input::placeholder { color: #66726f; }
+#agent-panel form { display: block; margin: 14px 0 0; padding: 0; background: none; border: 0; }
+#agent-panel button {
+  width: auto; min-height: 46px; border: none; border-radius: 8px; margin: 0;
+  font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; color: #fff;
+  padding: 10px 24px; background: var(--eg-ink);
+}
+#agent-panel button:hover { background: #205e54; }
+#agent-panel button:disabled { opacity: .65; cursor: progress; }
+#agent-panel :is(button, input, summary):focus-visible { outline: 3px solid var(--eg-coral); outline-offset: 3px; }
+#agent-panel .eg-panel-privacy { align-items: flex-start; margin-top: 14px; }
+#agent-panel .eg-panel-privacy p { flex: 1 1 355px; }
+#agent-panel .eg-panel-privacy p, #agent-panel details p, #agent-panel #eg-reads { font-size: 13px; color: #475f58; }
+#agent-panel #eg-reset { background: none; color: var(--eg-ink); font-size: 13px; padding: 0; min-height: 24px; text-decoration: underline; text-underline-offset: 3px; }
+#agent-panel #eg-progress:not(:empty) { padding-top: 15px; font-size: 14px; font-weight: 650; }
+#agent-panel #eg-response { margin-top: 14px; border-left: 3px solid var(--eg-coral); background: #fffefa; padding: 14px 18px; }
+#agent-panel #eg-prompt { font-weight: 650; }
+#agent-panel #eg-reply { white-space: pre-wrap; }
+#agent-panel #eg-response p:not(:first-child):not(:empty) { margin-top: 10px; }
+@media (max-width: 640px) {
+  #agent-panel .eg-panel-config, #agent-panel .eg-send-row, #agent-panel details > div { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  #agent-panel summary { padding-left: 0; }
+  #agent-panel form { margin-top: 10px; }
+  #agent-panel .eg-send-row button { margin-top: 4px; }
+}

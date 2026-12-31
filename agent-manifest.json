@@ -1,0 +1,76 @@
+{
+  "brand": "East Gate",
+  "networks": [
+    {
+      "name": "east_gate",
+      "front_man": "access_desk",
+      "hocon": "./east_gate.network.json",
+      "description": "Check the east entrance at a fictional concert hall against dated bulletins and prepare one question for the venue.",
+      "sample_queries": [
+        "What should I ask the venue about the selected date?",
+        "Do the notices agree for Hall A on 2027-01-16?",
+        "What does the current map establish for Hall B?"
+      ],
+      "tags": [
+        "agentified-website",
+        "accessibility"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only local, read-only venue tools are connected."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "east_gate",
+    "front_man": "access_desk",
+    "available": false,
+    "reason": "Read-only site actions run in this browser. No hosted MCP facade."
+  },
+  "theme": {
+    "primary": "#133f38"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "east_gate",
+        "front_man": "access_desk",
+        "aliases": [
+          "east_gate",
+          "access_desk"
+        ],
+        "url": "east_gate"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./east-gate-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_map",
+      "check_notices"
+    ]
+  }
+}

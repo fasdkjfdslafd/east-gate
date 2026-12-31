@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "east_gate",
+  "front_man": "access_desk",
+  "available": false,
+  "reason": "Read-only site actions run in this browser. No hosted MCP facade."
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>East Gate · Before the show</title>
+<meta name="description" content="Compare a venue map with its work notices. Take one question to the box office before you travel. Fictional demonstration.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="agent-panel.css">
+<link rel="icon" href="gate.svg">
+<link rel="agent-manifest" href="./agent-manifest.json">
+</head>
+<body>
+<a class="skip" href="#question">Go to the question</a>
+<header><nav class="wrap" aria-label="Site"><a class="brand" href="#"><img src="gate.svg" width="39" height="39" alt="">East Gate</a><span class="topnote">A visit planner for step-free access</span><a href="#evidence">Records</a><a href="#agent-panel">Ask an agent ↘</a></nav></header>
+<main class="wrap" id="main">
+<div class="setup" id="setup">
+<div><span class="tag">Visit planner</span><h1>Before the show</h1></div>
+<div class="controls">
+<label>Venue<select id="venue"><option value="A">Hall A</option><option value="B">Hall B</option></select></label>
+<label>Show date<input id="day" type="date" value="2027-01-16" min="2027-01-01" max="2027-03-31"></label>
+<label>Try a scenario<select id="sample"><option value="normal">Dated closure</option><option value="two">Back-to-back closures</option><option value="absent">Missing dates</option><option value="clash">Conflicting notices</option></select></label>
+</div>
+</div>
+<noscript>Enable JavaScript for this interactive demonstration.</noscript>
+<div id="issue" role="alert" hidden></div>
+<div id="result" hidden>
+<section class="hero" id="question" tabindex="-1" aria-labelledby="q-title">
+<div class="q-content">
+<h2 class="tag" id="q-title">Ask the box office</h2>
+<p id="ask" aria-live="polite" aria-atomic="true"></p>
+<div class="action"><button type="button" id="copy"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="1.6"/><path d="M4 14H2V2h10v2"/></svg>Copy question</button><span id="copy-result" role="status">You decide whether to send it.</span></div>
+</div>
+<figure aria-label="Illustration of an east entrance and ramp. This is a fictional example.">
+<div class="badge" id="label"></div>
+<svg viewBox="0 0 340 158" aria-hidden="true">
+<defs><pattern id="step" width="7" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><rect x="2" width="1.3" height="12" fill="#87bfa5"/></pattern></defs>
+<g stroke="#b4e1c7" fill="none" stroke-width="1.8" stroke-linejoin="round">
+<path d="M110 123V27H300V122M94 28H316L300 14H110Z"/>
+<path d="M129 92V45H163V92M179 92V45H213V92"/><path fill="#c7ead2" stroke="none" d="M125 45H167V90H125ZM175 45H217V90H175Z"/>
+<path d="M145 45V90M196 45V90" stroke="#163e39"/>
+<path fill="url(#step)" d="M236 92V44H280V92"/>
+<path d="M230 93H294V101H301V110H307V121M227 101H292M217 110H299M213 121H326"/>
+<path d="M19 123L121 93H228L179 123H19ZM18 131L180 131L235 97M34 116V99L124 72H220M70 106V89M125 91V73M218 93V72"/>
+<path d="M13 139H327" stroke-dasharray="2 5"/>
+</g>
+<g fill="none" stroke="#faac7e" stroke-width="4.2" stroke-linecap="round"><path d="M34 124L132 103H187" stroke-dasharray="3 8"/><path d="M181 96L190 103L181 110"/></g>
+<g transform="translate(258 66)"><circle r="20" fill="#ffae80"/><text id="symbol" y="8" font-size="26" text-anchor="middle" font-family="Arial" font-weight="bold" fill="#123d36">?</text></g>
+</svg>
+<figcaption id="fig"></figcaption>
+</figure>
+</section>
+<div class="lower">
+<section id="evidence" aria-labelledby="e-title"><div class="sec-title"><h2 id="e-title">What the records say</h2><span>Fictional data</span></div><div id="facts"></div></section>
+<section id="calendar" aria-labelledby="c-title"><div class="sec-title"><h2 id="c-title">Seven days at a glance</h2></div><ol id="week" class="week"></ol><p id="next"></p><p class="minor">A blank in the notices cannot confirm entry or a performance. Check with the venue before changing tickets.</p></section>
+</div>
+<section id="trace">
+<h2>How the answer was checked</h2><p id="trace-text"></p>
+<div class="process"><div><b>01 &nbsp; Facility</b><span id="map-evidence"></span></div><div><b>02 &nbsp; Notice</b><span id="notice-evidence"></span></div><div><b>03 &nbsp; Access desk</b><span id="desk-evidence"></span></div></div>
+<p class="minor">The visit planner uses local rules. The optional assistant below can use these same read-only checks through a model. Neither mode contacts a venue.</p>
+<details><summary>Inspect the evidence and exclusions</summary><pre id="proof"></pre></details></section>
+</div>
+<section id="agent-panel" aria-label="Optional model assistant"></section>
+<footer>East Gate &nbsp; / &nbsp; Fictional venue demonstration &nbsp; · &nbsp; No disability details required. <a href="agent-manifest.json">Agent manifest</a> <a href="east_gate.network.json">Network</a> <a href="THIRD-PARTY-NOTICES.txt">Credits</a></footer>
+</main>
+<script src="./planner.js"></script>
+<script src="./records.js"></script>
+<script src="./viewer.js"></script>
+<script type="module" src="./agent-panel.js"></script>
+</body></html>
