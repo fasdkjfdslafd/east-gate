@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "east_gate"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
