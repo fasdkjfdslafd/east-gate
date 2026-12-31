@@ -3,8 +3,8 @@
     "description": "Check the east entrance at a fictional concert hall against dated bulletins and prepare one question for the venue.",
     "sample_queries": [
       "What should I ask the venue about the selected date?",
-      "Do the notices agree for Hall A on 2027-01-16?",
-      "What does the current map establish for Hall B?"
+      "Do the notices agree for the selected visit?",
+      "What does the map establish for the selected hall?"
     ]
   },
   "llm_config": {
@@ -35,7 +35,7 @@
           "additionalProperties": false
         }
       },
-      "instructions": "For each venue question delegate once to facility and once to notice, with the same hall, date and scenario. Use the current selection wherever details are omitted. Compare the returned hall, date and scenario. If either reader fails or they differ, explain that the comparison is incomplete. Give a short answer with the relevant record IDs and one venue question from notice. A possible later date is only a date to check. Never invent a route, opening time, phone number or contact. If asked about another topic, explain what this page checks. {grounding_rules}",
+      "instructions": "For each venue question delegate once to facility and once to notice, with the same hall, date and scenario. The form selection is authoritative. Ask the visitor to change the form before considering a different visit. Compare the returned hall, date and scenario. If either reader fails or they differ, explain that the comparison is incomplete. Give a short answer with the relevant record IDs and one venue question from notice. A possible later date is only a date to check. Never invent a route, opening time, phone number or contact. If asked about another topic, explain what this page checks. {grounding_rules}",
       "tools": [
         "facility",
         "notice"
@@ -59,7 +59,7 @@
           "additionalProperties": false
         }
       },
-      "instructions": "Use website_read_map once. Leave unspecified parameters out to use the current form. Return the hall, day, scenario, matching map IDs and date bounds. If coverage is missing, say so. A ramp symbol describes the building and cannot establish availability on a given day. {grounding_rules}",
+      "instructions": "Use website_read_map once. Use the current form by sending empty arguments. Return the hall, day, scenario, matching map IDs and date bounds. If coverage is missing, say so. A ramp symbol describes the building and cannot establish availability on a given day. {grounding_rules}",
       "tools": [
         "website_read_map"
       ]
@@ -82,7 +82,7 @@
           "additionalProperties": false
         }
       },
-      "instructions": "Use website_check_notices once. Leave unspecified parameters out to use the current form. Return its hall, day, scenario, status, notice IDs, question and any follow-up date. A clear day means only that these records show no applicable closure. Undated and contradictory notices need clarification. {grounding_rules}",
+      "instructions": "Use website_check_notices once. Use the current form by sending empty arguments. Return its hall, day, scenario, status, notice IDs, question and any follow-up date. A clear day means only that these records show no applicable closure. Undated and contradictory notices need clarification. {grounding_rules}",
       "tools": [
         "website_check_notices"
       ]

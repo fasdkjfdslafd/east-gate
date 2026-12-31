@@ -1,6 +1,6 @@
 #agent-panel {
   --eg-ink: #133f38;
-  --eg-rule: #b6c7bd;
+  --eg-rule: #6b8579;
   --eg-coral: #bd4c35;
   color: var(--eg-ink);
   background: #f6f2e9;
@@ -55,6 +55,29 @@
 #agent-panel #eg-progress:not(:empty) { padding-top: 15px; font-size: 14px; font-weight: 650; }
 #agent-panel #eg-response { margin-top: 14px; border-left: 3px solid var(--eg-coral); background: #fffefa; padding: 14px 18px; }
 #agent-panel #eg-prompt { font-weight: 650; }
+#agent-panel .eg-proof { border-bottom: 1px solid #aabeb3; padding-bottom: 20px; margin-bottom: 24px; }
+#agent-panel .eg-tests { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+#agent-panel #eg-negative, #agent-panel #eg-save { border:1px solid currentColor; color:#15433a; background:transparent; }
+#agent-panel #eg-negative:hover, #agent-panel #eg-save:hover { background:#e7eee6; }
+#agent-panel .eg-tests span, #agent-panel #eg-target, #agent-panel #eg-origin { font-size:14px; font-weight:600; }
+#agent-panel #eg-import { margin:12px 0 0; }
+#agent-panel #eg-import label { margin:8px 0; }
+#agent-panel #eg-file { max-width:440px; }
+#agent-panel #eg-target { border-left:3px solid var(--eg-ink); padding-left:10px; margin:0 0 16px; }
+#agent-panel #eg-card { padding:18px; border-radius:12px; margin:16px 0; background:#fffefa; border:1px solid #80968b; }
+#agent-panel #eg-card[data-match="false"] { background:#ffeadb; border-color:#be7751; }
+#agent-panel #eg-card[data-match="false"] .eg-tests { display:none; }
+#agent-panel #eg-audit { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:10px; list-style:none; padding:0; margin:12px 0; }
+#agent-panel #eg-audit li { font-size:15px; padding:10px 12px; border-left:3px solid var(--eg-ink); background:#edf3ee; }
+#agent-panel #eg-card[data-match="false"] li { border-color:#983d2c; background:#fffefa; }
+#agent-panel #eg-audit span { display:block; }
+#agent-panel #eg-verdict { font-size:17px; font-weight:700; }
+#agent-panel #eg-summary:not(:empty) { margin:8px 0 14px; }
+#agent-panel [hidden] { display:none!important; }
+#agent-panel [aria-disabled="true"], #agent-panel button:disabled { opacity:.68; cursor:wait; }
+#agent-panel :focus-visible { outline:3px solid #983d2c; outline-offset:4px; }
+#agent-panel button, #agent-panel input { max-width:100%; }
+#agent-panel #eg-file-status:not(:empty) { font-weight:600; margin-top:10px; }
 #agent-panel #eg-reply { white-space: pre-wrap; }
 #agent-panel #eg-response p:not(:first-child):not(:empty) { margin-top: 10px; }
 @media (max-width: 640px) {

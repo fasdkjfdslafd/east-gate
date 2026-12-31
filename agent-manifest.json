@@ -8,8 +8,8 @@
       "description": "Check the east entrance at a fictional concert hall against dated bulletins and prepare one question for the venue.",
       "sample_queries": [
         "What should I ask the venue about the selected date?",
-        "Do the notices agree for Hall A on 2027-01-16?",
-        "What does the current map establish for Hall B?"
+        "Do the notices agree for the selected visit?",
+        "What does the map establish for the selected hall?"
       ],
       "tags": [
         "agentified-website",

@@ -15,20 +15,22 @@
 <header><nav class="wrap" aria-label="Site"><a class="brand" href="#"><img src="gate.svg" width="39" height="39" alt="">East Gate</a><span class="topnote">A visit planner for step-free access</span><a href="#evidence">Records</a><a href="#agent-panel">Ask an agent ↘</a></nav></header>
 <main class="wrap" id="main">
 <div class="setup" id="setup">
-<div><span class="tag">Visit planner</span><h1>Before the show</h1></div>
+<div><span class="tag">Fictional venue demo</span><h1>Before the show</h1></div>
 <div class="controls">
 <label>Venue<select id="venue"><option value="A">Hall A</option><option value="B">Hall B</option></select></label>
-<label>Show date<input id="day" type="date" value="2027-01-16" min="2027-01-01" max="2027-03-31"></label>
+<label>Show date<input id="day" type="date" value="2027-01-16" min="2027-01-01" max="2027-03-31" required aria-describedby="date-range issue"></label>
+<span class="sr" id="date-range">Choose a date from January 1 through March 31, 2027.</span>
 <label>Try a scenario<select id="sample"><option value="normal">Dated closure</option><option value="two">Back-to-back closures</option><option value="absent">Missing dates</option><option value="clash">Conflicting notices</option></select></label>
 </div>
 </div>
 <noscript>Enable JavaScript for this interactive demonstration.</noscript>
-<div id="issue" role="alert" hidden></div>
+<div id="issue" role="alert"></div>
+<div class="sr" id="update" role="status" aria-atomic="true"></div>
 <div id="result" hidden>
 <section class="hero" id="question" tabindex="-1" aria-labelledby="q-title">
 <div class="q-content">
 <h2 class="tag" id="q-title">Ask the box office</h2>
-<p id="ask" aria-live="polite" aria-atomic="true"></p>
+<p id="ask"></p>
 <div class="action"><button type="button" id="copy"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="1.6"/><path d="M4 14H2V2h10v2"/></svg>Copy question</button><span id="copy-result" role="status">You decide whether to send it.</span></div>
 </div>
 <figure aria-label="Illustration of an east entrance and ramp. This is a fictional example.">
@@ -49,10 +51,14 @@
 </svg>
 <figcaption id="fig"></figcaption>
 </figure>
+<div class="reason">
+<div id="change"></div>
+<p id="why"></p>
+</div>
 </section>
 <div class="lower">
 <section id="evidence" aria-labelledby="e-title"><div class="sec-title"><h2 id="e-title">What the records say</h2><span>Fictional data</span></div><div id="facts"></div></section>
-<section id="calendar" aria-labelledby="c-title"><div class="sec-title"><h2 id="c-title">Seven days at a glance</h2></div><ol id="week" class="week"></ol><p id="next"></p><p class="minor">A blank in the notices cannot confirm entry or a performance. Check with the venue before changing tickets.</p></section>
+<section id="calendar" aria-labelledby="c-title"><div class="sec-title"><h2 id="c-title">Seven days at a glance</h2><span id="selected-day"></span></div><ol id="week" class="week" role="list"></ol><p id="next"></p><p class="minor">A day without a closure notice doesn’t guarantee entry or a show. Check with the venue before changing tickets.</p></section>
 </div>
 <section id="trace">
 <h2>How the answer was checked</h2><p id="trace-text"></p>
