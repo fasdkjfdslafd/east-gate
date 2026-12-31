@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "east_gate",
+      "front_man": "access_desk",
+      "aliases": [
+        "east_gate",
+        "access_desk"
+      ],
+      "url": "east_gate"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
